@@ -89,6 +89,7 @@ docker build -f Dockerfile -t <产品>-api:prod .
 
 | 文档 | 用途 |
 | ---- | ---- |
+| [`产品经理-能力与提示词.md`](./产品经理-能力与提示词.md) | **产品经理**：能力边界 + 可复制提示词 |
 | [`.cursor/AGENTS.md`](.cursor/AGENTS.md) | Agent 总入口 |
 | [`full-stack-gen/SKILL.md`](.cursor/skills/full-stack-gen/SKILL.md) | 编排铁律与工作流 |
 | [`01-stack-matrix.md`](.cursor/skills/full-stack-gen/01-stack-matrix.md) | 选型矩阵 |
