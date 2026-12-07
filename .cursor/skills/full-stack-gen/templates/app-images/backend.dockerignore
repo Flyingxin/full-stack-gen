@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+coverage
+*.log
+*.env
+.development.env
+.test.env
+.production.env
