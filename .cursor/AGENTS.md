@@ -1,5 +1,6 @@
 # Agent 入口（full-stack-gen）
 
+给人看的使用说明见仓库根 [`README.md`](../README.md)。  
 生成新产品或维护已有「Web / 管理后台 / NestJS」工程时，**先读编排 skill**。
 
 ## 编排（必读）
