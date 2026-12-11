@@ -44,6 +44,7 @@ Agent 入口见 [`.cursor/AGENTS.md`](.cursor/AGENTS.md)；编排正文见 [`.cu
 | ---- | ---- |
 | 新产品 | 问产品名与前端范围 → 建独立目录 → Docker 拉起 PostgreSQL + Redis → 按子 skill 生成代码与镜像文件 |
 | 已有产品 | 先要前后端路径 → 检测库 / 必要 Redis → **旧仓库规范优先**，再改需求 |
+| 收尾推送 | 做完后询问是否推远程；产品/UI 填仓库链接、name、email；无权限只提示 |
 
 ### 新产品目录约定
 
@@ -96,6 +97,7 @@ docker build -f Dockerfile -t <产品>-api:prod .
 | [`02-local-infra.md`](.cursor/skills/full-stack-gen/02-local-infra.md) | Docker Desktop / PG / Redis |
 | [`03-existing-project.md`](.cursor/skills/full-stack-gen/03-existing-project.md) | 维护已有产品 |
 | [`04-app-images.md`](.cursor/skills/full-stack-gen/04-app-images.md) | 各端 Dockerfile 约定 |
+| [`05-push-remote.md`](.cursor/skills/full-stack-gen/05-push-remote.md) | 完成后询问推送远程 |
 | [`vue3-frontend`](.cursor/skills/vue3-frontend/README.md) | Web 前端 |
 | [`vue3-sys-frontend`](.cursor/skills/vue3-sys-frontend/README.md) | 管理后台 |
 | [`nestjs-backend`](.cursor/skills/nestjs-backend/README.md) | NestJS 后端 |

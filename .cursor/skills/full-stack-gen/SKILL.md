@@ -5,10 +5,12 @@ description: >-
   iterating existing ones. For new work: stack pick (web/sys/both + mandatory
   API), Docker Desktop PostgreSQL+Redis, then codegen from sub-skills. For
   existing products: ask for frontend/backend paths, detect DB/Redis if needed,
-  and prefer the old codebase conventions over new-product skill docs. New apps
-  must include Dockerfile and Dockerfile_test (test vs prod image build). Use when
+  and prefer the old codebase conventions over new-product skill docs.   New apps
+  must include Dockerfile and Dockerfile_test (test vs prod image build). After
+  finish, ask product/UI whether to push remote (repo URL, user.name, user.email);
+  if no permission, only notify. Use when
   全栈生成, 新产品, 维护旧项目, 迭代需求, web+后端, 后台+后端, Docker,
-  Dockerfile, PostgreSQL, Redis, 项目地址.
+  Dockerfile, PostgreSQL, Redis, 项目地址, 推送仓库.
 ---
 
 # full-stack-gen（全栈编排）
@@ -171,6 +173,10 @@ description: >-
 - `DATABASE_URL`、`REDIS_*` 指向产品根 compose（见 02）。  
 - HTTP 成功体 `code=200`；Bearer + `client-type`（web `05` ↔ nestjs `04`）。
 
+### Step 5 — 完成后询问是否推送仓库（必做）
+
+生成或本轮迭代**收尾时**必须走 [05-push-remote.md](./05-push-remote.md)：询问产品/UI 是否推送到指定仓库；由其填写仓库链接、`user.name`、`user.email`。无推送权限则说明原因并停止推送，不强行操作。
+
 ---
 
 ## 已有产品工作流（摘要）
@@ -181,7 +187,8 @@ description: >-
 2. **探测**工程、数据库；Redis **仅当必须**（代码/env/需求依赖）才门禁。  
 3. 基建缺失 → 提示并协助；**优先复用项目已有 compose/连接串**，不强行换成新产品模板。  
 4. **按旧仓库规范**实现需求；本仓 skill 只在旧项目无约定时作参考。  
-5. 禁止为「对齐新产品文档」而重构无关代码。
+5. 禁止为「对齐新产品文档」而重构无关代码。  
+6. **收尾**同样走 [05-push-remote.md](./05-push-remote.md)（要不要推、链接 / name / email；无权限只提示）。
 
 ```text
 【已有产品】请提供需要改动的项目本地路径：
@@ -212,5 +219,6 @@ description: >-
 - [02-local-infra.md](./02-local-infra.md) — Docker Desktop / Postgres / Redis  
 - [03-existing-project.md](./03-existing-project.md) — 已有产品：路径、检测、旧规范优先  
 - [04-app-images.md](./04-app-images.md) — 各端 `Dockerfile` / `Dockerfile_test`  
+- [05-push-remote.md](./05-push-remote.md) — 完成后询问推送：链接 / name / email；无权限只提示  
 - [templates/docker-compose.dev.yml](./templates/docker-compose.dev.yml) — 新产品复制到**产品根**（只含 Postgres + Redis）  
 - [templates/app-images/](./templates/app-images/) — 复制进 `frontend` / `frontend-admin` / `backend`  

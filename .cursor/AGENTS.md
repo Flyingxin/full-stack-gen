@@ -12,6 +12,7 @@
 1. **工作模式**：新产品，还是维护/迭代已有产品  
 2. **新产品**：产品名（或 `full-stack-gen-XXX`）→ 栈选型 → 工作区下建产品根，内含独立 `frontend` / `frontend-admin` / `backend`（按选型）→ Docker 拉起数据库 → 按子 skill 生成 → 各端写入 `Dockerfile` 与 `Dockerfile_test`  
 3. **已有产品**：索取前后端项目路径 → 检测数据库与（必要时）Redis → **旧代码规范优先于本仓文档** → 按原项目风格迭代  
+4. **收尾（两种模式都要）**：询问是否推送到指定仓库；由产品/UI 填仓库链接、`user.name`、`user.email`；无推送权限只提示。见 [`skills/full-stack-gen/05-push-remote.md`](./skills/full-stack-gen/05-push-remote.md)
 
 已有产品细节：[`skills/full-stack-gen/03-existing-project.md`](./skills/full-stack-gen/03-existing-project.md)
 
