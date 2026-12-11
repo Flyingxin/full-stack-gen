@@ -2,12 +2,49 @@
 
 Cursor Agent Skill：按约定生成或迭代 **Vue3 Web / 管理后台 + NestJS** 全栈工程。
 
-本仓不是要单独安装的 IDE 插件，而是放在工作区 `.cursor/skills/` 里的规范与模板。用 Cursor 打开本仓库（或拷贝 skill 到目标项目）后，在 Agent 对话里说出需求即可触发。
+## 目录结构（Cursor 可识别）
+
+本目录即标准 skill 包（编排入口在根 `SKILL.md`，子规范为同级目录）：
+
+```text
+full-stack-gen/
+├── SKILL.md                      # 编排入口
+├── AGENTS.md
+├── README.md
+├── 01-stack-matrix.md … 05-push-remote.md
+├── templates/
+├── vue3-frontend/                # Web 前端规范（含 SKILL.md）
+├── vue3-sys-frontend/            # 管理后台规范
+├── nestjs-backend/               # NestJS 后端规范
+└── 产品经理-能力与提示词.md
+```
+
+| 安装位置 | 作用 |
+| --- | --- |
+| `~/.cursor/skills/full-stack-gen/` | 编排（推荐整包联接本仓根） |
+| `~/.cursor/skills/vue3-frontend/` 等 | 子规范单独发现（联接到本仓对应子目录） |
+| `<仓库>/.cursor/skills/…` | 仅该仓库工作区 |
+
+### 手动安装（换机器）
+
+```powershell
+$src = "C:\userData\me\auto-dev-process\full-stack-gen"
+$dst = "$env:USERPROFILE\.cursor\skills"
+New-Item -ItemType Directory -Force -Path $dst | Out-Null
+foreach ($n in @("full-stack-gen","vue3-frontend","vue3-sys-frontend","nestjs-backend")) {
+  $target = if ($n -eq "full-stack-gen") { $src } else { Join-Path $src $n }
+  $link = Join-Path $dst $n
+  if (Test-Path $link) { Remove-Item -Recurse -Force $link }
+  cmd /c "mklink /J `"$link`" `"$target`""
+}
+```
+
+不要放进 `skills-cursor`（Cursor 内置目录）。
 
 ## 本地怎么用
 
-1. 用 Cursor 打开本仓库根目录（或把下方 skill 目录拷进目标项目的 `.cursor/skills/`）。  
-2. 打开 **Agent** 对话（不要只当普通问答）。  
+1. 确认已安装到 `~/.cursor/skills`（或当前仓 `.cursor/skills`）。  
+2. 打开 **Agent** 对话。  
 3. 说清意图，尽量带上 skill 名或触发词，例如：
 
 ```text
@@ -18,23 +55,9 @@ Cursor Agent Skill：按约定生成或迭代 **Vue3 Web / 管理后台 + NestJS
 维护已有产品，后端在 D:\apps\shop-api，管理后台在 D:\apps\shop-admin，给订单列表加导出
 ```
 
-常见触发词：`全栈生成`、`新产品`、`维护旧项目`、`web+后端`、`后台+后端`、`Dockerfile`、`PostgreSQL`、`Redis`。
+常见触发词：`全栈生成`、`新产品`、`维护旧项目`、`web+后端`、`后台+后端`、`Dockerfile`、`PostgreSQL`、`Redis`、`推送仓库`。
 
-Agent 入口见 [`.cursor/AGENTS.md`](.cursor/AGENTS.md)；编排正文见 [`.cursor/skills/full-stack-gen/SKILL.md`](.cursor/skills/full-stack-gen/SKILL.md)。
-
-### 在别的项目里用
-
-把下面整包拷到目标仓库（路径保持相对关系，编排会按相对路径读子 skill）：
-
-| 拷贝内容 | 说明 |
-| -------- | ---- |
-| `.cursor/skills/full-stack-gen/` | 编排 |
-| `.cursor/skills/vue3-frontend/` | Web 前端规范 |
-| `.cursor/skills/vue3-sys-frontend/` | 管理后台规范 |
-| `.cursor/skills/nestjs-backend/` | NestJS 后端规范 |
-| `.cursor/AGENTS.md` | Agent 入口 |
-
-或放到个人目录 `~/.cursor/skills/`（Windows 一般为 `C:\Users\<你>\.cursor\skills\`），四个 skill 目录需一起放，不要放进 `skills-cursor`（那是 Cursor 内置目录）。
+入口见 [`AGENTS.md`](./AGENTS.md)；编排正文见 [`SKILL.md`](./SKILL.md)。
 
 ## 会做什么
 
@@ -42,7 +65,7 @@ Agent 入口见 [`.cursor/AGENTS.md`](.cursor/AGENTS.md)；编排正文见 [`.cu
 
 | 模式 | 行为 |
 | ---- | ---- |
-| 新产品 | 问产品名与前端范围 → 建独立目录 → Docker 拉起 PostgreSQL + Redis → 按子 skill 生成代码与镜像文件 |
+| 新产品 | 问产品名与前端范围 → 建独立目录 → Docker 拉起 PostgreSQL + Redis → 按子规范生成代码与镜像文件 |
 | 已有产品 | 先要前后端路径 → 检测库 / 必要 Redis → **旧仓库规范优先**，再改需求 |
 | 收尾推送 | 做完后询问是否推远程；产品/UI 填仓库链接、name、email；无权限只提示 |
 
@@ -74,13 +97,6 @@ Agent 入口见 [`.cursor/AGENTS.md`](.cursor/AGENTS.md)；编排正文见 [`.cu
 
 运行时 Node 基线：**24**（镜像模板为 `node:24-alpine`）。
 
-以后上测试 / 生产可在对应目录让 AI 执行，例如：
-
-```bash
-docker build -f Dockerfile_test -t <产品>-admin:test .
-docker build -f Dockerfile -t <产品>-api:prod .
-```
-
 ### 主题色
 
 新建前端或用户说「改主题色 / 换品牌色」时，Agent 会贴**主题配色表单**供自填 HEX。  
@@ -91,16 +107,16 @@ docker build -f Dockerfile -t <产品>-api:prod .
 | 文档 | 用途 |
 | ---- | ---- |
 | [`产品经理-能力与提示词.md`](./产品经理-能力与提示词.md) | **产品经理**：能力边界 + 可复制提示词 |
-| [`.cursor/AGENTS.md`](.cursor/AGENTS.md) | Agent 总入口 |
-| [`full-stack-gen/SKILL.md`](.cursor/skills/full-stack-gen/SKILL.md) | 编排铁律与工作流 |
-| [`01-stack-matrix.md`](.cursor/skills/full-stack-gen/01-stack-matrix.md) | 选型矩阵 |
-| [`02-local-infra.md`](.cursor/skills/full-stack-gen/02-local-infra.md) | Docker Desktop / PG / Redis |
-| [`03-existing-project.md`](.cursor/skills/full-stack-gen/03-existing-project.md) | 维护已有产品 |
-| [`04-app-images.md`](.cursor/skills/full-stack-gen/04-app-images.md) | 各端 Dockerfile 约定 |
-| [`05-push-remote.md`](.cursor/skills/full-stack-gen/05-push-remote.md) | 完成后询问推送远程 |
-| [`vue3-frontend`](.cursor/skills/vue3-frontend/README.md) | Web 前端 |
-| [`vue3-sys-frontend`](.cursor/skills/vue3-sys-frontend/README.md) | 管理后台 |
-| [`nestjs-backend`](.cursor/skills/nestjs-backend/README.md) | NestJS 后端 |
+| [`AGENTS.md`](./AGENTS.md) | Agent 总入口 |
+| [`SKILL.md`](./SKILL.md) | 编排铁律与工作流 |
+| [`01-stack-matrix.md`](./01-stack-matrix.md) | 选型矩阵 |
+| [`02-local-infra.md`](./02-local-infra.md) | Docker Desktop / PG / Redis |
+| [`03-existing-project.md`](./03-existing-project.md) | 维护已有产品 |
+| [`04-app-images.md`](./04-app-images.md) | 各端 Dockerfile 约定 |
+| [`05-push-remote.md`](./05-push-remote.md) | 完成后询问推送远程 |
+| [`vue3-frontend`](./vue3-frontend/README.md) | Web 前端 |
+| [`vue3-sys-frontend`](./vue3-sys-frontend/README.md) | 管理后台 |
+| [`nestjs-backend`](./nestjs-backend/README.md) | NestJS 后端 |
 
 ## 本地基建（新产品）
 
@@ -110,6 +126,6 @@ docker build -f Dockerfile -t <产品>-api:prod .
 
 ## 注意
 
-- 这不是 VS Code / Cursor 扩展市场插件；没有单独的「安装插件」步骤。  
-- 触发依赖工作区是否含有本套 `.cursor/skills`，以及说法是否命中 skill 描述。说法太泛、且工作区不是本仓时，Agent 可能不会读到本规范。  
+- 这不是 VS Code / Cursor 扩展市场插件。  
+- 触发依赖 skill 已安装到可发现路径，以及说法是否命中描述。  
 - 已有产品迭代时，以旧代码为准，不要为对齐本文档而大改无关结构。

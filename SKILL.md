@@ -21,9 +21,9 @@ description: >-
 
 | 代号 | 目录 | 角色 |
 | ---- | ---- | ---- |
-| web | [`vue3-frontend`](../vue3-frontend/README.md) | C 端 / Web 前端 |
-| sys | [`vue3-sys-frontend`](../vue3-sys-frontend/README.md) | 管理后台前端 |
-| api | [`nestjs-backend`](../nestjs-backend/README.md) | NestJS 后端（新产品必选） |
+| web | [`vue3-frontend`](./vue3-frontend/README.md) | C 端 / Web 前端 |
+| sys | [`vue3-sys-frontend`](./vue3-sys-frontend/README.md) | 管理后台前端 |
+| api | [`nestjs-backend`](./nestjs-backend/README.md) | NestJS 后端（新产品必选） |
 
 ## 铁律
 
@@ -160,9 +160,9 @@ description: >-
 
 ### Step 3 — 按端生成（写入对应独立目录）
 
-1. **始终**在 `<产品根>/backend/` 按 [`nestjs-backend/README.md`](../nestjs-backend/README.md) 生成。  
-2. 若含客户端 → `<产品根>/frontend/` + [`vue3-frontend/README.md`](../vue3-frontend/README.md)。  
-3. 若含管理端 → `<产品根>/frontend-admin/` + [`vue3-sys-frontend/README.md`](../vue3-sys-frontend/README.md)。  
+1. **始终**在 `<产品根>/backend/` 按 [`nestjs-backend/README.md`](./nestjs-backend/README.md) 生成。  
+2. 若含客户端 → `<产品根>/frontend/` + [`vue3-frontend/README.md`](./vue3-frontend/README.md)。  
+3. 若含管理端 → `<产品根>/frontend-admin/` + [`vue3-sys-frontend/README.md`](./vue3-sys-frontend/README.md)。  
 4. 各端可选能力走各自 `00` / 方案问卷；**未点名不做**；**未选的子目录不创建**。  
 5. **容器构建文件必写**（见 [04-app-images.md](./04-app-images.md)）：已创建的 `frontend` / `frontend-admin` / `backend` 各放 `Dockerfile`（生产）与 `Dockerfile_test`（测试），外加对应 `.dockerignore`、前端 `nginx/default.conf.template`、后端 `docker/entrypoint.sh`。从 `templates/app-images/` 复制后改 `APP`。管理端 skill 将 Docker 列为扩展的条款在新产品中不生效。
 

@@ -1,4 +1,4 @@
-# 必备模块（CORE）
+﻿# 必备模块（CORE）
 
 CORE 只保证：**能跑起来的后台壳 + 统一工程约定**。  
 登录、菜单来源、权限/RBAC、用户角色菜单管理页等**一律不是 CORE**，见 [04-scheme-choices.md](./04-scheme-choices.md)，**开工前必须先让用户选方案**。
@@ -22,7 +22,7 @@ CORE 只保证：**能跑起来的后台壳 + 统一工程约定**。
 - 后端 `getRouters` / 前端权限指令 / roles·permissions  
 - `views/system/user|role|menu` 及同类「若依式」系统管理  
 - 业务域页面、监控、工具、Tailwind 等  
-- **全栈新产品**：`Dockerfile` / `Dockerfile_test` 由编排 [04-app-images](../full-stack-gen/04-app-images.md) 必交付，不属于上面的排除项  
+- **全栈新产品**：`Dockerfile` / `Dockerfile_test` 由编排 [04-app-images](../04-app-images.md) 必交付，不属于上面的排除项  
 
 ---
 

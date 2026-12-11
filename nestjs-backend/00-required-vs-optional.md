@@ -1,4 +1,4 @@
-# 00 必备与可选（决策总则）
+﻿# 00 必备与可选（决策总则）
 
 ## 目标
 
@@ -83,7 +83,7 @@
 | 分层 | Controller / Service / DTO | 禁止 Controller 直操 DB |
 | 共享基建 | Config、ValidationPipe、异常 Filter、响应包装、`ApiException` | 见 04 / 04a |
 | 数据 | **一个**主库 + ORM + migrations | **PostgreSQL**；未提旁库不要第二 Client |
-| 本地中间件容器 | Docker Desktop 内 **PostgreSQL + Redis** | 全栈编排 [`full-stack-gen` `02`](../full-stack-gen/02-local-infra.md)；缺则先装再写代码 |
+| 本地中间件容器 | Docker Desktop 内 **PostgreSQL + Redis** | 全栈编排 [`full-stack-gen` `02`](../02-local-infra.md)；缺则先装再写代码 |
 | 接口约定 | 前缀与命名见 04、06；sys 路径习惯 `/api/sys/...` | |
 | 环境 | ``.`${NODE_ENV}.env``；密钥不进文档 | 见 03；含 `DATABASE_URL` 与 `REDIS_*` |
 | 局域网启动 | 开发 `HOST=0.0.0.0`，`listen(port, host)` | 见 03、04a（必备本地项） |

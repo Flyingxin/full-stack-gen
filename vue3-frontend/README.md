@@ -1,4 +1,4 @@
-# 前端工程规范套件（ Vue 3 范式）
+﻿# 前端工程规范套件（ Vue 3 范式）
 
 **先判断必备 / 可选 → 必要时提示补全 → 再落代码。**
 
@@ -25,7 +25,7 @@
 | 12 / 12a | [12](./12-pay-vip.md) · [12a](./12a-pay-vip-implementation.md)                 | 按需 | 支付 / VIP                           |
 | 13 / 13a | [13](./13-richtext-editor.md) · [13a](./13a-richtext-editor-implementation.md) | 按需 | TipTap / Markdown                    |
 
-Agent 入口：编排 skill [`full-stack-gen`](../full-stack-gen/SKILL.md)（选型 + Docker/PG/Redis）；总入口 [`.cursor/AGENTS.md`](../../AGENTS.md)。
+Agent 入口：编排 skill [`full-stack-gen`](../SKILL.md)（选型 + Docker/PG/Redis）；总入口 [`AGENTS.md`](../AGENTS.md)。
 
 ## 核心原则
 
