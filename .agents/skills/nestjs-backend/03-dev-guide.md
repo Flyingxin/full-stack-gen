@@ -61,7 +61,7 @@
 
 全栈编排要求：用 **Docker Desktop** 跑本地 Postgres 与 Redis，再启动 Nest。
 
-1. 无 Docker → 按 [`full-stack-gen/02-local-infra.md`](../02-local-infra.md) 提示安装并协助配置。  
+1. 无 Docker → 按 [`full-stack-gen/02-local-infra.md`](../full-stack-gen/02-local-infra.md) 提示安装并协助配置。  
 2. 项目根使用 `docker-compose.dev.yml`（模板在编排 skill `templates/`）：
 
 ```bash
@@ -134,7 +134,7 @@ console.info(`server listening on http://${host}:${port}`);
 
 ## Docker 规范（必备）
 
-新产品在 `backend/` 落盘两份构建文件，模板与复制规则见编排 [04-app-images.md](../04-app-images.md)。不要只写在清单里。
+新产品在 `backend/` 落盘两份构建文件，模板与复制规则见编排 [04-app-images.md](../full-stack-gen/04-app-images.md)。不要只写在清单里。
 
 | 文件 | 用途 |
 | ---- | ---- |

@@ -22,7 +22,7 @@ CORE 只保证：**能跑起来的后台壳 + 统一工程约定**。
 - 后端 `getRouters` / 前端权限指令 / roles·permissions  
 - `views/system/user|role|menu` 及同类「若依式」系统管理  
 - 业务域页面、监控、工具、Tailwind 等  
-- **全栈新产品**：`Dockerfile` / `Dockerfile_test` 由编排 [04-app-images](../04-app-images.md) 必交付，不属于上面的排除项  
+- **全栈新产品**：`Dockerfile` / `Dockerfile_test` 由编排 [04-app-images](../full-stack-gen/04-app-images.md) 必交付，不属于上面的排除项  
 
 ---
 

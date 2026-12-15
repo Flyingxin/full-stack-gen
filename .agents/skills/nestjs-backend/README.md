@@ -4,7 +4,7 @@
 
 > 用户没提到的可选能力默认不做。  
 > **`web` 与 `sys` 二选一或都要，以用户为准**，不是默认必须有 web。  
-> **全栈编排**：本端在 [`full-stack-gen`](../SKILL.md) 中**始终必选**；本地 **PostgreSQL + Redis** 经 Docker Desktop 拉起（见编排 `02-local-infra`），缺则先装再写库相关代码。
+> **全栈编排**：本端在 [`full-stack-gen`](../full-stack-gen/SKILL.md) 中**始终必选**；本地 **PostgreSQL + Redis** 经 Docker Desktop 拉起（见编排 `02-local-infra`），缺则先装再写库相关代码。
 
 ## 阅读顺序
 

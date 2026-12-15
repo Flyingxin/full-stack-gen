@@ -4,7 +4,7 @@
 
 **只默认交付最薄 CORE**；登录 / 菜单 / 权限 / 系统管理等为**可选方案**，开工前先问用户选哪一种；其余功能为扩展，**未点名不实现**。
 
-全栈场景先走编排 [`full-stack-gen`](../SKILL.md)：用户选「后台+后端」或「三者全要」才生成本端；后端与 Docker/PostgreSQL/Redis 基建由编排保证。新产品的 `Dockerfile` 与 `Dockerfile_test` 由编排 `04` 必写，不归入下方「未点名不做」的 Docker 扩展。
+全栈场景先走编排 [`full-stack-gen`](../full-stack-gen/SKILL.md)：用户选「后台+后端」或「三者全要」才生成本端；后端与 Docker/PostgreSQL/Redis 基建由编排保证。新产品的 `Dockerfile` 与 `Dockerfile_test` 由编排 `04` 必写，不归入下方「未点名不做」的 Docker 扩展。
 
 ## 文档索引
 
